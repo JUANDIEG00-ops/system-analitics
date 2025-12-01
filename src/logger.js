@@ -1,0 +1,31 @@
+import chalk from 'chalk';
+
+export function iniciarRegistro() {
+  console.log(chalk.green.bold("\n=== 🛠️  Registro de Acceso y Depuración ==="));
+  
+
+  console.time(chalk.yellow('⏱️ ProcesoPrincipal')); 
+
+  function accesoUsuario(usuario) {
+
+    console.count(chalk.blue(`👤 Acceso de usuario ${usuario}`));
+  }
+
+  accesoUsuario('Carlos');
+  accesoUsuario('Ana');
+  accesoUsuario('Carlos');
+
+  console.warn(chalk.yellow('⚠️  Capacidad de usuarios alcanzando el límite')); 
+
+  console.error(chalk.red.bold('❌ Error: No se pudo conectar a la base de datos')); 
+
+  const usuarios = [
+    { nombre: "Carlos", rol: "Admin" },
+    { nombre: "Ana", rol: "User" }
+  ];
+
+  console.log(chalk.cyan('\n📋 Lista de usuarios conectados:'));
+  console.table(usuarios);
+
+  console.timeEnd(chalk.yellow('⏱️ ProcesoPrincipal'));
+}
